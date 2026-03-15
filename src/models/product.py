@@ -10,6 +10,9 @@ class Product:
     def __str__(self):
         return f'Товар: {self.name},Цена: {self.price}руб.,Количество: {self.quantity}'
 
+    def get_total_price(self):
+        return self.price*self.quantity
+
     def __repr__(self):
         return f"Product('{self.name}'{self.price},{self.quantity})"
 
@@ -17,8 +20,8 @@ class Product:
         if price<0:
             raise ValidationError("Цена не может быть отрицательной")
         self.price=price
-    def get_total_price(self):
-        return self.price*self.quantity # расчет стоимости
+    def get_total_prices(self):
+        return self.price*self.quantity
 
     # def check_stock(self):
     #     return self.quantity
