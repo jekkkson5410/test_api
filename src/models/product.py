@@ -36,8 +36,8 @@ class Product:
     #         raise ValidationError('Скидка должны быть от 0 до 100')
     #     self.price-=self.price*(discount_persent/100)
     #     return self.price
-    # def calculate_shipping(self):
-    #     pass
+    def calculate_shipping(self):
+        pass
     # def get_categoriess(self):
     #     pass
     def __eq__(self, other):
