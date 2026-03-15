@@ -40,8 +40,8 @@ class Product:
     #     return self.price
     # def calculate_shipping(self):
     #     pass
-    # def get_categoriess(self):
-    #     pass
+    def get_categoriess(self):
+        pass
     def __eq__(self, other):
         if not isinstance(other, Product):
             return False
