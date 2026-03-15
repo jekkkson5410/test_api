@@ -20,6 +20,8 @@ class Product:
         if price<0:
             raise ValidationError("Цена не может быть отрицательной")
         self.price=price
+    def get_total_prices(self):
+        return self.price*self.quantity
 
     # def check_stock(self):
     #     return self.quantity
@@ -36,10 +38,13 @@ class Product:
     #         raise ValidationError('Скидка должны быть от 0 до 100')
     #     self.price-=self.price*(discount_persent/100)
     #     return self.price
+
     def calculate_shipping(self):
         pass
-    # def get_categoriess(self):
-    #     pass
+
+    def get_categoriess(self):
+        pass
+
     def __eq__(self, other):
         if not isinstance(other, Product):
             return False
