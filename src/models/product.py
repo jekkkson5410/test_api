@@ -17,6 +17,8 @@ class Product:
         if price<0:
             raise ValidationError("Цена не может быть отрицательной")
         self.price=price
+    def get_total_price(self):
+        return self.price*self.quantity # расчет стоимости
 
     # def check_stock(self):
     #     return self.quantity
