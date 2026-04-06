@@ -1,0 +1,214 @@
+API Спецификация для проекта SFMShop
+
+
+-----------------------------ТОВАРЫ----------------------------------
+
+
+#######Получение списка товаров
+Запрос:GET
+Путь:/products
+Параметры запроса:
+     - limit (query, optional): количество товаров (по умолчанию 2)
+     - offset (query, optional): смещение (по умолчанию 0)
+Статус успеха: 200 OK
+Пример зпроса:
+    GET /products?limit=2&offset=0 HTTP/1.1
+    HOST: sfmshop.com
+Пример ответа(Успех):
+   HTTP/1.1 200 OK
+   Content-Type: application/json
+   [{"id": 1, "name": "Ноутбук", "price": 50000},
+    {"id": 2, "name": "Мышь", "price": 1500, "quantity": 20}
+    ]
+
+Пример ответа (ошибка):
+   -HTTP/1.1 400 Bad Request
+    Content-Type: application/json
+    {"error": "Неправильный формат данных"}
+   -HTTP/1.1 404 Not Found
+    Content-Type: application/json
+    {"error": "Ресурс не найден"}
+    -HTTP/1.1 500 Internal Server Error
+    Content-Type: application/json
+    {"error": "Внутренняя ошибка сервера"}
+#########Получение товара по ID
+Запрос:GET
+Путь:/products/{id}
+Параметры пути:
+     - id (path, required): ID товара
+Статус успеха: 200 OK
+Пример зпроса:
+    GET/products/id/ HTTP/1.1
+    HOST: sfmshop.com
+Пример ответа(Успех):
+   -HTTP/1.1 200 OK
+   Content-Type: application/json
+   [{"id": 1, "name": "Ноутбук", "price": 50000}, ...]
+Пример ответа (ошибка):
+    -HTTP/1.1 400 Bad Request
+    Content-Type: application/json
+    {"error": "Неправильный формат данных"}
+    -HTTP/1.1 404 Not Found
+    Content-Type: application/json
+    {"error": "Ресурс не найден"}
+    -HTTP/1.1 500 Internal Server Error
+    Content-Type: application/json
+    {"error": "Внутренняя ошибка сервера"}
+#########Создание товара
+Запрос:POST
+Путь:/products
+Тело запроса (JSON):
+     - name (string, required): название товара
+     - price (number, required): цена товара
+     - quantity (integer, optional): количество на складе
+Статус успеха: 201 Created
+Пример зпроса:
+    POST/products HTTP/1.1
+    HOST: sfmshop.com
+    Content-Type: application/json
+
+    { "name": "Системный блок", "price": 1500,"quantity": 3}
+Пример ответа(Успех):
+   -HTTP/1.1 201 Created
+   Content-Type: application/json
+   {"id": 3, "message": "Товар создан}
+Пример ответа (ошибка):
+    -HTTP/1.1 400 Bad Request
+    Content-Type: application/json
+    {"error": "Неправильный формат данных"}
+    -HTTP/1.1 500 Internal Server Error
+    Content-Type: application/json
+    {"error": "Внутренняя ошибка сервера"}
+#########Обновление товара
+Запрос:PUT
+Путь:/products/{id}
+Параметры пути:
+    - id (path, required): ID товара
+Тело запроса (JSON):
+     - name (string, optional): название товара
+     - price (number, optional): цена товара
+     - quantity (integer, optional): количество на складе
+Статус успеха: 200 OK
+Пример зпроса:
+    POST/products/id HTTP/1.1
+    HOST: sfmshop.com
+    Content-Type: application/json
+
+    {"name": "Дорогая мышь", "price": 1500}
+Пример ответа(Успех):
+   -HTTP/1.1 200 OK
+   Content-Type: application/json
+   {"id": 2,"name": "Дорогая мышь", "price": 1500}
+Пример ответа (ошибка):
+    -HTTP/1.1 400 Bad Request
+    Content-Type: application/json
+    {"error": "Неправильный формат данных"}
+    -HTTP/1.1 404 Not Found
+    Content-Type: application/json
+    {"error": "Ресурс не найден"}
+    -HTTP/1.1 500 Internal Server Error
+    Content-Type: application/json
+    {"error": "Внутренняя ошибка сервера"}
+#########Удаление товара
+Запрос:DELETE
+Путь:/products/{id}
+Параметры пути:
+    - id (path, required): ID товара
+Тело запроса (JSON):
+     - name (string, optional): название товара
+     - price (number, optional): цена товара
+     - quantity (integer, optional): количество на складе
+Статус успеха: 200 OK/204 No Content
+Пример зпроса:
+    DELETE/products/id HTTP/1.1
+    HOST: sfmshop.com
+    Content-Type: application/json
+Пример ответа(Успех):
+   -HTTP/1.1 200 OK/204 No Content
+   Content-Type: application/json
+   {"message":"Товар удален"}
+Пример ответа (ошибка):
+    -HTTP/1.1 400 Bad Request
+    Content-Type: application/json
+    {"error": "Неправильный формат данных"}
+    -HTTP/1.1 404 Not Found
+    Content-Type: application/json
+    {"error": "Ресурс не найден"}
+    -HTTP/1.1 500 Internal Server Error
+    Content-Type: application/json
+    {"error": "Внутренняя ошибка сервера"}
+
+
+
+-----------------------------ЗАКАЗЫ----------------------------------
+################Получение всех заказов
+Запрос:GET
+Путь:/orders
+Статус успеха: 200 OK
+Пример зпроса:
+    GET /orders HTTP/1.1
+    HOST: sfmshop.com
+Пример ответа(Успех):
+   HTTP/1.1 200 OK
+   Content-Type: application/json
+   [{"id": 1, "user_id": 1, "total": 50000, "created_at": "2024-01-15"}, ...]
+Пример ответа (ошибка):
+   -HTTP/1.1 400 Bad Request
+    Content-Type: application/json
+    {"error": "Неправильный формат данных"}
+   -HTTP/1.1 404 Not Found
+    Content-Type: application/json
+    {"error": "Ресурс не найден"}
+    -HTTP/1.1 500 Internal Server Error
+    Content-Type: application/json
+    {"error": "Внутренняя ошибка сервера"}
+
+################СОздание заказа
+Запрос:GET
+Путь:/orders
+Тело запроса (JSON):
+     - user_id (integer, required): ID пользователя
+     - product_id (integer, required): ID товара
+     - quantity (integer, required): количество
+Статус успеха: 201 Created
+Пример зпроса:
+    GET /orders HTTP/1.1
+    HOST: sfmshop.com
+Пример ответа(Успех):
+   HTTP/1.1 201 Created
+   Content-Type: application/json
+   {"id": 5, "user_id": 1, "product_id": 2, "quantity": 1, "total": 1500}
+Пример ответа (ошибка):
+   -HTTP/1.1 400 Bad Request
+    Content-Type: application/json
+    {"error": "Неправильный формат данных"}
+   -HTTP/1.1 404 Not Found
+    Content-Type: application/json
+    {"error": "Ресурс не найден"}
+    -HTTP/1.1 500 Internal Server Error
+    Content-Type: application/json
+    {"error": "Внутренняя ошибка сервера"}
+
+################Получение заказов пользователя
+Запрос:GET
+Путь:/orders/id
+Параметры пути:
+     - id (path, required): ID пользователя
+Статус успеха: 200 OK
+Пример зпроса:
+    GET /orders/id HTTP/1.1
+    HOST: sfmshop.com
+Пример ответа(Успех):
+   HTTP/1.1 200 OK
+   Content-Type: application/json
+   [{"id": 1, "total": 50000, "created_at": "2024-01-15"}, ...]
+Пример ответа (ошибка):
+   -HTTP/1.1 400 Bad Request
+    Content-Type: application/json
+    {"error": "Неправильный формат данных"}
+   -HTTP/1.1 404 Not Found
+    Content-Type: application/json
+    {"error": "Ресурс не найден"}
+    -HTTP/1.1 500 Internal Server Error
+    Content-Type: application/json
+    {"error": "Внутренняя ошибка сервера"}

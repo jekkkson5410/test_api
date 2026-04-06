@@ -186,6 +186,7 @@ def create_user(request:Request,user: UserCreate):
     return new_user
 
 
+
 def test_api():
     with TestClient(app) as client:
         """Тестирование API"""
